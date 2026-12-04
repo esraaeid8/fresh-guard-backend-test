@@ -6,3 +6,25 @@ freshguard.db
 freshguard.db-*
 uploads/*
 !uploads/.gitkeep
+
+# Local SQLite databases
+*.sqlite
+*.sqlite3
+*.db
+*-shm
+*-wal
+
+# Local test helper scripts
+test-db.js
+seed-test-data.js
+
+# Local SQLite databases
+*.sqlite
+*.sqlite3
+*.db
+*-shm
+*-wal
+
+# Local test helper scripts
+test-db.js
+seed-test-data.js
