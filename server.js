@@ -26,27 +26,29 @@ app.use("/api/supervisor", supervisorRoutes);
 app.use("/api/quality", qualityRoutes);
 
 // التعامل مع الأخطاء
+
 app.use((err, req, res, next) => {
-    if (err instanceof multer.MulterError) {
-        if (err.code === "LIMIT_FILE_SIZE") {
-            return res.status(400).json({
-                message: "Image is too large. Maximum size is 5MB."
-            });
-        }
+  console.error(err);
 
-        return res.status(400).json({
-            message: err.message
-        });
+  if (err instanceof multer.MulterError) {
+    if (err.code === "LIMIT_FILE_SIZE") {
+      return res.status(400).json({
+        message: "Image is too large. Maximum size is 5MB."
+      });
     }
 
-    if (err) {
-        return res.status(400).json({
-            message: err.message
-        });
-    }
+    return res.status(400).json({
+      message: err.message
+    });
+  }
 
-    next();
+  const statusCode = err.statusCode || 500;
+
+  return res.status(statusCode).json({
+    message: err.message || "Internal server error"
+  });
 });
+
 
 // تصدير التطبيق للاختبارات
 module.exports = app;
